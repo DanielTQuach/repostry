@@ -58,7 +58,7 @@ async function HomeContent() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="border-b border-black/10 dark:border-white/10">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-4 px-6 py-4">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <div>
             <p className="text-sm font-medium text-zinc-950 dark:text-zinc-50">
               repostry
@@ -70,7 +70,7 @@ async function HomeContent() {
           <SignOutButton />
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-6 py-8">
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-6 py-8">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
             Your repositories

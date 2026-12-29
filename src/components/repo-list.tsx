@@ -26,22 +26,25 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
             href={repo.html_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col gap-2 px-5 py-4 transition-colors hover:bg-black/[.03] dark:hover:bg-white/[.04]"
+            className="flex h-full flex-col gap-3 rounded-2xl border border-black/10 p-5 transition-colors hover:border-black/20 hover:bg-black/[.03] dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/[.04]"
           >
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium text-zinc-950 dark:text-zinc-50">
+            <div className="flex items-start justify-between gap-2">
+              <span className="min-w-0 font-medium wrap-anywhere text-zinc-950 dark:text-zinc-50">
                 {repo.name}
               </span>
-              <span className="rounded-full border border-black/10 px-2 py-0.5 text-xs text-zinc-600 dark:border-white/15 dark:text-zinc-400">
+              <span className="shrink-0 rounded-full border border-black/10 px-2 py-0.5 text-xs text-zinc-600 dark:border-white/15 dark:text-zinc-400">
                 {repo.private ? "Private" : "Public"}
               </span>
             </div>
             {repo.description ? (
-              <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              <p
+                title={repo.description}
+                className="line-clamp-3 text-sm leading-6 wrap-anywhere text-zinc-600 dark:text-zinc-400"
+              >
                 {repo.description}
               </p>
             ) : null}
-            <div className="flex flex-wrap gap-3 text-xs text-zinc-500 dark:text-zinc-500">
+            <div className="mt-auto flex flex-wrap gap-3 pt-1 text-xs text-zinc-500 dark:text-zinc-500">
               {repo.language ? <span>{repo.language}</span> : null}
               <span>Updated {formatUpdatedAt(repo.updated_at)}</span>
             </div>

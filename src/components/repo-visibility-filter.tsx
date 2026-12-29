@@ -45,7 +45,7 @@ export function RepoVisibilityFilter({ items }: { items: RepoItem[] }) {
           No {filter.toLowerCase()} repositories found.
         </p>
       ) : (
-        <ul className="divide-y divide-black/10 overflow-hidden rounded-2xl border border-black/10 dark:divide-white/10 dark:border-white/10">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((item) => (
             <li key={item.id}>{item.content}</li>
           ))}
