@@ -25,9 +25,9 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
         id: repo.id,
         private: repo.private,
         content: (
-          <article className="relative grid aspect-square w-full grid-cols-1 grid-rows-[minmax(0,2fr)_minmax(0,1fr)] overflow-clip rounded-2xl border border-black/10 transition-colors hover:border-black/20 hover:bg-black/[.03] dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/[.04]">
+          <article className="@container relative grid aspect-square w-full grid-cols-1 grid-rows-[minmax(0,2fr)_minmax(0,1fr)] overflow-clip rounded-2xl border border-black/10 transition-colors hover:border-black/20 hover:bg-black/[.03] dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/[.04]">
             <RepoThumbnail name={repo.name} sources={getRepoThumbnails(repo)} />
-            <div className="flex min-h-0 min-w-0 flex-col justify-between px-3 py-2">
+            <div className="flex min-h-0 min-w-0 flex-col justify-between px-3 py-2 @max-[15rem]:px-2 @max-[15rem]:py-1">
               <div className="flex items-center justify-between gap-2">
                 <a
                   href={repo.html_url}
@@ -50,11 +50,11 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
                   />
                 ) : null}
               </div>
-              <div className="flex gap-3 text-xs whitespace-nowrap text-zinc-500 dark:text-zinc-500">
+              <div className="flex gap-3 text-xs whitespace-nowrap text-zinc-500 @max-[15rem]:gap-2 @max-[15rem]:text-[0.6875rem] dark:text-zinc-500">
                 {repo.language ? (
                   <span className="truncate">{repo.language}</span>
                 ) : null}
-                <span className="shrink-0">
+                <span className="max-w-full shrink-0 truncate">
                   Updated {formatUpdatedAt(repo.updated_at)}
                 </span>
               </div>
