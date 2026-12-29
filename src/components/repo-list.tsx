@@ -1,5 +1,8 @@
+import { RepoDescription } from "@/components/repo-description";
+import { RepoThumbnail } from "@/components/repo-thumbnail";
 import { RepoVisibilityFilter } from "@/components/repo-visibility-filter";
 import type { GitHubRepo } from "@/lib/github";
+import { getRepoThumbnails } from "@/lib/repo-thumbnail";
 
 function formatUpdatedAt(value: string) {
   return new Intl.DateTimeFormat("en", {
@@ -22,33 +25,41 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
         id: repo.id,
         private: repo.private,
         content: (
-          <a
-            href={repo.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-full flex-col gap-3 rounded-2xl border border-black/10 p-5 transition-colors hover:border-black/20 hover:bg-black/[.03] dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/[.04]"
-          >
-            <div className="flex items-start justify-between gap-2">
-              <span className="min-w-0 font-medium wrap-anywhere text-zinc-950 dark:text-zinc-50">
-                {repo.name}
-              </span>
-              <span className="shrink-0 rounded-full border border-black/10 px-2 py-0.5 text-xs text-zinc-600 dark:border-white/15 dark:text-zinc-400">
-                {repo.private ? "Private" : "Public"}
-              </span>
+          <article className="relative grid aspect-square w-full grid-cols-1 grid-rows-[minmax(0,2fr)_minmax(0,1fr)] overflow-clip rounded-2xl border border-black/10 transition-colors hover:border-black/20 hover:bg-black/[.03] dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/[.04]">
+            <RepoThumbnail name={repo.name} sources={getRepoThumbnails(repo)} />
+            <div className="flex min-h-0 min-w-0 flex-col justify-between px-3 py-2">
+              <div className="flex items-center justify-between gap-2">
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={repo.name}
+                  className="min-w-0 truncate text-sm font-medium text-zinc-950 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-zinc-500 dark:text-zinc-50"
+                >
+                  {repo.name}
+                </a>
+                <span className="shrink-0 rounded-full border border-black/10 px-1.5 text-[0.6875rem] leading-4 text-zinc-600 dark:border-white/15 dark:text-zinc-400">
+                  {repo.private ? "Private" : "Public"}
+                </span>
+              </div>
+              <div className="h-4">
+                {repo.description ? (
+                  <RepoDescription
+                    name={repo.name}
+                    description={repo.description}
+                  />
+                ) : null}
+              </div>
+              <div className="flex gap-3 text-xs whitespace-nowrap text-zinc-500 dark:text-zinc-500">
+                {repo.language ? (
+                  <span className="truncate">{repo.language}</span>
+                ) : null}
+                <span className="shrink-0">
+                  Updated {formatUpdatedAt(repo.updated_at)}
+                </span>
+              </div>
             </div>
-            {repo.description ? (
-              <p
-                title={repo.description}
-                className="line-clamp-3 text-sm leading-6 wrap-anywhere text-zinc-600 dark:text-zinc-400"
-              >
-                {repo.description}
-              </p>
-            ) : null}
-            <div className="mt-auto flex flex-wrap gap-3 pt-1 text-xs text-zinc-500 dark:text-zinc-500">
-              {repo.language ? <span>{repo.language}</span> : null}
-              <span>Updated {formatUpdatedAt(repo.updated_at)}</span>
-            </div>
-          </a>
+          </article>
         ),
       }))}
     />

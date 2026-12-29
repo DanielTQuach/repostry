@@ -11,6 +11,8 @@ export type GitHubRepo = {
   language: string | null;
   updated_at: string;
   html_url: string;
+  homepage: string | null;
+  has_pages: boolean;
 };
 
 type GitHubUser = {
@@ -82,6 +84,8 @@ export async function listOwnedRepos(): Promise<GitHubRepo[]> {
         language: repo.language,
         updated_at: repo.updated_at,
         html_url: repo.html_url,
+        homepage: repo.homepage ?? null,
+        has_pages: repo.has_pages ?? false,
       })),
     );
 
