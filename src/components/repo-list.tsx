@@ -1,3 +1,4 @@
+import { RepoVisibilityFilter } from "@/components/repo-visibility-filter";
 import type { GitHubRepo } from "@/lib/github";
 
 function formatUpdatedAt(value: string) {
@@ -16,9 +17,11 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
   }
 
   return (
-    <ul className="divide-y divide-black/10 overflow-hidden rounded-2xl border border-black/10 dark:divide-white/10 dark:border-white/10">
-      {repos.map((repo) => (
-        <li key={repo.id}>
+    <RepoVisibilityFilter
+      items={repos.map((repo) => ({
+        id: repo.id,
+        private: repo.private,
+        content: (
           <a
             href={repo.html_url}
             target="_blank"
@@ -43,8 +46,8 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
               <span>Updated {formatUpdatedAt(repo.updated_at)}</span>
             </div>
           </a>
-        </li>
-      ))}
-    </ul>
+        ),
+      }))}
+    />
   );
 }
