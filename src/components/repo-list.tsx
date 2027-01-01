@@ -4,23 +4,56 @@ import { RepoVisibilityFilter } from "@/components/repo-visibility-filter";
 import type { GitHubRepo } from "@/lib/github";
 import { getRepoThumbnails } from "@/lib/repo-thumbnail";
 
+const MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
+
 function formatUpdatedAt(value: string) {
-  return new Intl.DateTimeFormat("en", {
-    dateStyle: "medium",
-  }).format(new Date(value));
+  const [year, month, day] = value.slice(0, 10).split("-");
+  const monthName = MONTHS[Number(month) - 1];
+  if (!year || !monthName || !day) {
+    return value;
+  }
+
+  return `${monthName} ${Number(day)}, ${year}`;
 }
 
-export function RepoList({ repos }: { repos: GitHubRepo[] }) {
+export function RepoList({
+  repos,
+  defaultFilter,
+  initialColumns,
+  hidePrivate,
+  shareUsername,
+  emptyMessage = "No owned repositories found.",
+}: {
+  repos: GitHubRepo[];
+  defaultFilter?: "All" | "Public" | "Private" | "Deployed";
+  initialColumns?: number;
+  hidePrivate?: boolean;
+  shareUsername?: string;
+  emptyMessage?: string;
+}) {
   if (repos.length === 0) {
-    return (
-      <p className="text-zinc-600 dark:text-zinc-400">
-        No owned repositories found.
-      </p>
-    );
+    return <p className="text-zinc-600 dark:text-zinc-400">{emptyMessage}</p>;
   }
 
   return (
     <RepoVisibilityFilter
+      defaultFilter={defaultFilter}
+      initialColumns={initialColumns}
+      hidePrivate={hidePrivate}
+      shareUsername={shareUsername}
       items={repos.map((repo) => ({
         id: repo.id,
         private: repo.private,

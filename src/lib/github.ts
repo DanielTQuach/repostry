@@ -33,14 +33,18 @@ async function getGitHubAccessToken() {
   return accessToken;
 }
 
+function githubHeaders(accessToken?: string) {
+  return {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "repostry",
+    "X-GitHub-Api-Version": "2022-11-28",
+    ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+  };
+}
+
 async function githubFetch<T>(path: string, accessToken: string): Promise<T> {
   const response = await fetch(`${GITHUB_API}${path}`, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${accessToken}`,
-      "User-Agent": "repostry",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
+    headers: githubHeaders(accessToken),
     cache: "no-store",
   });
 
@@ -49,6 +53,24 @@ async function githubFetch<T>(path: string, accessToken: string): Promise<T> {
   }
 
   return response.json() as Promise<T>;
+}
+
+function toGitHubRepo(repo: GitHubRepo, deployed: boolean): GitHubRepo {
+  const homepage = repo.homepage ?? null;
+  const hasPages = repo.has_pages ?? false;
+  return {
+    id: repo.id,
+    name: repo.name,
+    full_name: repo.full_name,
+    private: repo.private,
+    description: repo.description,
+    language: repo.language,
+    updated_at: repo.updated_at,
+    html_url: repo.html_url,
+    homepage,
+    has_pages: hasPages,
+    deployed,
+  };
 }
 
 function hasWebsite(repo: { homepage: string | null; has_pages: boolean }) {
@@ -126,23 +148,15 @@ export async function listOwnedRepos(): Promise<GitHubRepo[]> {
     );
 
     repos.push(
-      ...batch.map((repo) => {
-        const homepage = repo.homepage ?? null;
-        const hasPages = repo.has_pages ?? false;
-        return {
-          id: repo.id,
-          name: repo.name,
-          full_name: repo.full_name,
-          private: repo.private,
-          description: repo.description,
-          language: repo.language,
-          updated_at: repo.updated_at,
-          html_url: repo.html_url,
-          homepage,
-          has_pages: hasPages,
-          deployed: hasWebsite({ homepage, has_pages: hasPages }),
-        };
-      }),
+      ...batch.map((repo) =>
+        toGitHubRepo(
+          repo,
+          hasWebsite({
+            homepage: repo.homepage ?? null,
+            has_pages: repo.has_pages ?? false,
+          }),
+        ),
+      ),
     );
 
     if (batch.length < PER_PAGE) {

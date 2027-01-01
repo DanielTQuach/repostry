@@ -82,7 +82,7 @@ async function HomeContent() {
         {error ? (
           <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
         ) : (
-          <RepoList repos={repos} />
+          <RepoList repos={repos} shareUsername={username ?? undefined} />
         )}
       </main>
     </div>
