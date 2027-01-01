@@ -24,6 +24,7 @@ export function RepoList({ repos }: { repos: GitHubRepo[] }) {
       items={repos.map((repo) => ({
         id: repo.id,
         private: repo.private,
+        deployed: repo.deployed,
         content: (
           <article className="@container relative grid aspect-square w-full grid-cols-1 grid-rows-[minmax(0,2fr)_minmax(0,1fr)] overflow-clip rounded-2xl border border-black/10 transition-colors hover:border-black/20 hover:bg-black/[.03] dark:border-white/10 dark:hover:border-white/20 dark:hover:bg-white/[.04]">
             <RepoThumbnail name={repo.name} sources={getRepoThumbnails(repo)} />

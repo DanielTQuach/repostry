@@ -5,15 +5,29 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 type RepoItem = {
   id: number;
   private: boolean;
+  deployed: boolean;
   content: ReactNode;
 };
 
-const filters = ["All", "Public", "Private"] as const;
+const filters = ["All", "Public", "Private", "Deployed"] as const;
 type Filter = (typeof filters)[number];
 
 const MAX_COLUMNS = 5;
 const MIN_CARD_WIDTH = 240;
 const GAP = 16;
+
+function matchesFilter(item: RepoItem, filter: Filter) {
+  if (filter === "Public") {
+    return !item.private;
+  }
+  if (filter === "Private") {
+    return item.private;
+  }
+  if (filter === "Deployed") {
+    return item.deployed;
+  }
+  return true;
+}
 
 export function RepoVisibilityFilter({ items }: { items: RepoItem[] }) {
   const [filter, setFilter] = useState<Filter>("All");
@@ -21,9 +35,7 @@ export function RepoVisibilityFilter({ items }: { items: RepoItem[] }) {
   const [autoColumns, setAutoColumns] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const columns = chosenColumns ?? autoColumns;
-  const shown = items.filter(
-    (item) => filter === "All" || item.private === (filter === "Private"),
-  );
+  const shown = items.filter((item) => matchesFilter(item, filter));
 
   useEffect(() => {
     const container = containerRef.current;
@@ -46,7 +58,7 @@ export function RepoVisibilityFilter({ items }: { items: RepoItem[] }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
-          aria-label="Filter by visibility"
+          aria-label="Filter repositories"
           className="flex flex-wrap items-center gap-2"
         >
           {filters.map((option) => (
